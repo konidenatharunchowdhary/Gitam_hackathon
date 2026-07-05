@@ -1,0 +1,16 @@
+{
+  "name": "zebraai-workspace",
+  "version": "1.0.0",
+  "description": "Workspace for ZebraAI Gateway and GPT Frontend",
+  "scripts": {
+    "install:all": "npm install && npm install --prefix gpt && npm install --prefix zebraai/Frontend && npm install --prefix zebraai/Backend",
+    "dev:backend": "npm run dev --prefix zebraai/Backend",
+    "dev:dashboard": "npm run dev --prefix zebraai/Frontend",
+    "dev:gpt": "npm run dev --prefix gpt",
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:dashboard\" \"npm run dev:gpt\"",
+    "start": "npm run dev"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}

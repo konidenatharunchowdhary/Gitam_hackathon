@@ -1,0 +1,17 @@
+{
+  "rules": [
+    {
+      "id": "block-on-injection",
+      "condition": { "inspector": "promptInjection", "severity": "critical" },
+      "action": "block",
+      "message": "Request blocked: prompt injection detected."
+    },
+    {
+      "id": "flag-on-pii",
+      "condition": { "inspector": "pii", "failed": true },
+      "action": "flag",
+      "message": "PII detected — flagged for review."
+    }
+  ],
+  "defaultAction": "allow"
+}

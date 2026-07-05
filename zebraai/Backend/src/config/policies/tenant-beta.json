@@ -1,0 +1,29 @@
+{
+  "rules": [
+    {
+      "id": "block-on-secrets",
+      "condition": { "inspector": "pii", "hasSecrets": true },
+      "action": "block",
+      "message": "Request blocked: secrets or API keys detected."
+    },
+    {
+      "id": "block-on-injection",
+      "condition": { "inspector": "promptInjection", "severity": "critical" },
+      "action": "block",
+      "message": "Request blocked: prompt injection detected."
+    },
+    {
+      "id": "block-on-pii",
+      "condition": { "inspector": "pii", "failed": true },
+      "action": "block",
+      "message": "Request blocked: PII detected. Beta Inc policy requires zero PII in LLM calls."
+    },
+    {
+      "id": "block-disallowed-tools",
+      "condition": { "inspector": "toolCall", "severity": "critical" },
+      "action": "block",
+      "message": "Request blocked: tool call not permitted."
+    }
+  ],
+  "defaultAction": "allow"
+}

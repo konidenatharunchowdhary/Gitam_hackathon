@@ -1,0 +1,38 @@
+{
+  "name": "llm-proxy-gateway",
+  "version": "1.0.0",
+  "description": "A proxy gateway that inspects and forwards LLM API requests to OpenAI/Anthropic providers",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "nodemon src/index.js",
+    "test": "jest --verbose --forceExit"
+  },
+  "keywords": [
+    "llm",
+    "proxy",
+    "gateway",
+    "openai",
+    "anthropic",
+    "inspection"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "axios": "^1.7.0",
+    "bcryptjs": "^3.0.3",
+    "better-sqlite3": "^12.11.1",
+    "cors": "^2.8.5",
+    "crypto": "^1.0.1",
+    "dotenv": "^16.4.0",
+    "express": "^4.21.0",
+    "helmet": "^8.0.0",
+    "jsonwebtoken": "^9.0.3",
+    "morgan": "^1.10.0",
+    "socket.io": "^4.8.3",
+    "uuid": "^10.0.0"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "nodemon": "^3.1.0"
+  }
+}

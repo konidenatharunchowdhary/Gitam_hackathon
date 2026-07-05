@@ -1,0 +1,35 @@
+{
+  "rules": [
+    {
+      "id": "block-on-secrets",
+      "condition": { "inspector": "pii", "hasSecrets": true },
+      "action": "block",
+      "message": "Request blocked: API keys or secrets detected in message content. Remove secrets before retrying."
+    },
+    {
+      "id": "block-on-injection",
+      "condition": { "inspector": "promptInjection", "severity": "critical" },
+      "action": "block",
+      "message": "Request blocked: prompt injection or jailbreak attempt detected."
+    },
+    {
+      "id": "flag-on-pii",
+      "condition": { "inspector": "pii", "failed": true },
+      "action": "flag",
+      "message": "PII detected in request — flagged for review. The request will still be forwarded."
+    },
+    {
+      "id": "approve-sensitive-tools",
+      "condition": { "inspector": "toolCall", "requiresApproval": true },
+      "action": "require_approval",
+      "message": "This tool call requires human approval before execution."
+    },
+    {
+      "id": "block-disallowed-tools",
+      "condition": { "inspector": "toolCall", "severity": "critical" },
+      "action": "block",
+      "message": "Request blocked: tool call is not allowed by policy."
+    }
+  ],
+  "defaultAction": "allow"
+}

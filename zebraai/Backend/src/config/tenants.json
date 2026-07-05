@@ -1,0 +1,77 @@
+{
+  "tenants": {
+    "tenant-acme": {
+      "name": "Acme Corp",
+      "provider": "openai",
+      "apiKey": "",
+      "model": "gpt-4o",
+      "maxTokensPerRequest": 4096,
+      "inspectionPolicy": {
+        "enablePII": true,
+        "enablePromptInjection": true,
+        "enableLLMClassifier": false,
+        "enableTokenBudget": true,
+        "enableContentPolicy": true,
+        "enableToolCallValidator": true,
+        "blockedKeywords": ["hack", "exploit", "jailbreak"],
+        "toolCallRules": {
+          "allowedTools": {
+            "get_weather": { "allowed": true },
+            "search_web": { "allowed": true },
+            "send_email": { "allowed": true, "requireApproval": true },
+            "send_money": {
+              "allowed": true,
+              "requireApproval": true,
+              "paramRules": {
+                "amount": { "type": "number", "max": 10000 }
+              }
+            },
+            "delete_account": { "allowed": false },
+            "execute_code": { "allowed": false }
+          },
+          "defaultAction": "block"
+        }
+      }
+    },
+    "tenant-beta": {
+      "name": "Beta Inc",
+      "provider": "anthropic",
+      "apiKey": "",
+      "model": "claude-sonnet-4-20250514",
+      "maxTokensPerRequest": 8192,
+      "inspectionPolicy": {
+        "enablePII": true,
+        "enablePromptInjection": true,
+        "enableLLMClassifier": false,
+        "enableTokenBudget": true,
+        "enableContentPolicy": true,
+        "enableToolCallValidator": true,
+        "blockedKeywords": [],
+        "toolCallRules": {
+          "allowedTools": {
+            "get_weather": { "allowed": true },
+            "search_web": { "allowed": true },
+            "send_email": { "allowed": true, "requireApproval": true }
+          },
+          "defaultAction": "flag"
+        }
+      }
+    },
+    "tenant-demo": {
+      "name": "Demo Project",
+      "provider": "openai",
+      "apiKey": "",
+      "model": "gpt-4o-mini",
+      "maxTokensPerRequest": 2048,
+      "inspectionPolicy": {
+        "enablePII": false,
+        "enablePromptInjection": true,
+        "enableLLMClassifier": false,
+        "enableTokenBudget": true,
+        "enableContentPolicy": false,
+        "enableToolCallValidator": false,
+        "blockedKeywords": []
+      }
+    }
+  }
+}
